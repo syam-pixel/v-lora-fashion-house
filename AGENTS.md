@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Shopper data (cart, wishlist) is read and written only through `src/lib/store.ts` — one module to swap when a backend is added.
+- Catalogue lives in `src/lib/products.ts`; prices and shipping rules in `src/lib/pricing.ts` — keeps business values out of components.
+- Colours, fonts and shadows are tokens in `src/styles.css` (`coral`, `sun`, `mint`, `lavender`, `cream`, `charcoal`; `display`, `eyebrow`, `shell` utilities) — no hard-coded colour values in components.
+- Collection pages (shop, women, men, accessories, new arrivals) render through `src/components/CollectionPage.tsx` — one layout for every listing.
