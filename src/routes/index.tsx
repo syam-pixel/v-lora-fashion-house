@@ -140,7 +140,7 @@ function Index() {
               <Link
                 to="/product/$id"
                 params={{ id: spotlight.id }}
-                className="group absolute bottom-5 left-5 grid max-w-[calc(100%-2.5rem)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-full bg-cream py-2 pl-2 pr-4 shadow-lift transition-transform duration-300 hover:-translate-y-1 md:bottom-8 md:left-8"
+                className="group absolute bottom-5 left-5 grid max-w-[calc(100%-6.5rem)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-full bg-cream py-2 pl-2 pr-4 shadow-lift transition-transform duration-300 hover:-translate-y-1 md:bottom-8 md:left-8"
               >
                 <img
                   src={spotlight.image}
