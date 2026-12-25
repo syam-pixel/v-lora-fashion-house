@@ -6,4 +6,6 @@
 - [x] Hero campaign photo turned into a silent looping video
 - [ ] Newsletter sign-up: save emails (waits on Lovable Cloud)
 - [ ] Checkout and payments (waits on a store or payment setup, e.g. Shopify)
-- [ ] Account icon / sign-in (waits on Lovable Cloud)
+- [x] Backend step 1: profiles, protected roles, account icon, sign-up, sign-in, sign-out, password reset
+- [ ] Grant admin to the owner's account (waits on the owner signing up and confirming their email)
+- [ ] Backend step 2: catalogue tables (waits on the owner's go-ahead)

@@ -35,3 +35,4 @@ use the editor.
 - Catalogue lives in `src/lib/products.ts`; prices and shipping rules in `src/lib/pricing.ts` — keeps business values out of components.
 - Colours, fonts and shadows are tokens in `src/styles.css` (`coral`, `sun`, `mint`, `lavender`, `cream`, `charcoal`; `display`, `eyebrow`, `shell` utilities) — no hard-coded colour values in components.
 - Collection pages (shop, women, men, accessories, new arrivals) render through `src/components/CollectionPage.tsx` — one layout for every listing.
+- The session is read only through `useAccount()` in `src/lib/account.ts`, the app's single auth subscriber; signed-in pages live under `src/routes/_authenticated/` — one place decides who is signed in.

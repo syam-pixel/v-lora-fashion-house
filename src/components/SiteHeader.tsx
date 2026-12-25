@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import {
@@ -9,7 +9,17 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useSignOut } from "@/hooks/use-sign-out";
+import { useAccount } from "@/lib/account";
 import { formatINR } from "@/lib/pricing";
 import { categoryLabels, products } from "@/lib/products";
 import { bagCount, useStore } from "@/lib/store";
@@ -111,6 +121,45 @@ function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o:
   );
 }
 
+function AccountControl() {
+  const account = useAccount();
+  const signOut = useSignOut();
+
+  if (!account.user) {
+    return (
+      <Link to="/auth" aria-label="Sign in" className={iconButton}>
+        <User className="size-5" />
+      </Link>
+    );
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button type="button" aria-label="Account" className={`${iconButton} bg-mint`}>
+          <User className="size-5" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-64 rounded-2xl p-2">
+        <DropdownMenuLabel className="font-normal">
+          <span className="block text-sm text-muted-foreground">Signed in as</span>
+          <span className="block truncate font-semibold">{account.user.email}</span>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-3 py-2.5">
+          <Link to="/account">My account</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          className="cursor-pointer rounded-xl px-3 py-2.5"
+          onSelect={() => void signOut()}
+        >
+          Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 export function SiteHeader() {
   const { bag, wishlist } = useStore();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -185,6 +234,7 @@ export function SiteHeader() {
               <ShoppingBag className="size-5" />
               <CountBadge count={bagCount(bag)} />
             </Link>
+            <AccountControl />
           </div>
         </div>
       </header>
