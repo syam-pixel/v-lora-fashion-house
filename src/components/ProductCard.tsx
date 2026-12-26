@@ -1,14 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { Heart } from "lucide-react";
-import { toast } from "sonner";
 
+import { useWishlistToggle } from "@/hooks/use-wishlist-toggle";
 import { formatINR } from "@/lib/pricing";
 import { categoryLabels, toneBg, type Product } from "@/lib/products";
-import { toggleWishlist, useStore } from "@/lib/store";
+import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export function ProductCard({ product }: { product: Product }) {
   const { wishlist } = useStore();
+  const toggle = useWishlistToggle();
   const saved = wishlist.includes(product.id);
 
   return (
@@ -44,10 +45,7 @@ export function ProductCard({ product }: { product: Product }) {
         aria-pressed={saved}
         aria-label={saved ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
         onClick={() => {
-          const now = toggleWishlist(product.id);
-          toast(now ? "Saved to your wishlist" : "Removed from your wishlist", {
-            description: product.name,
-          });
+          toggle(product.id, product.name);
         }}
         className={cn(
           "absolute right-3 top-3 grid size-10 place-items-center rounded-full shadow-soft transition-all duration-300 hover:scale-110 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring",

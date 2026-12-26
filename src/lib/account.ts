@@ -75,3 +75,12 @@ export function onIdentityChange(listener: (event: IdentityEvent) => void) {
     identityListeners.delete(listener);
   };
 }
+
+/** For modules outside React that follow who is signed in (the wishlist does). */
+export function getAccount(): Account {
+  return state;
+}
+
+export function watchAccount(listener: () => void) {
+  return subscribe(listener);
+}

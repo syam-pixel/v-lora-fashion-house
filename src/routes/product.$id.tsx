@@ -9,9 +9,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { ProductGrid } from "@/components/ProductCard";
+import { useWishlistToggle } from "@/hooks/use-wishlist-toggle";
 import { formatINR } from "@/lib/pricing";
 import { categoryLabels, getProduct, products, toneBg } from "@/lib/products";
-import { addToBag, toggleWishlist, useStore } from "@/lib/store";
+import { addToBag, useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/product/$id")({
@@ -74,6 +75,7 @@ function Failed({ error }: ErrorComponentProps) {
 function ProductPage() {
   const { product } = Route.useLoaderData();
   const { wishlist } = useStore();
+  const toggle = useWishlistToggle();
   const saved = wishlist.includes(product.id);
   const onlySize = product.sizes.length === 1 ? (product.sizes[0] ?? null) : null;
   const [picked, setPicked] = useState<string | null>(null);
@@ -147,10 +149,7 @@ function ProductPage() {
               type="button"
               aria-pressed={saved}
               aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}
-              onClick={() => {
-                const now = toggleWishlist(product.id);
-                toast(now ? "Saved to your wishlist" : "Removed from your wishlist");
-              }}
+              onClick={() => toggle(product.id)}
               className={cn(
                 "grid size-14 shrink-0 place-items-center rounded-full border-2 border-charcoal transition-colors focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring",
                 saved ? "bg-coral" : "hover:bg-sun",
